@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <title>IGC2STL — Seu voo em 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="IGC2STL início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M4 23.5 12.2 8l4.2 8 3.1-5.7L28 23.5H4Z"/><path d="m8 23.5 5.2-6 3.2 3.4 3.2-4 4.4 6.6"/></svg>
+        </span>
+        <span>IGC<span class="brand-light">2</span>STL</span>
+      </a>
+      <span class="top-note"><span class="status-dot"></span> DO AR PARA A IMPRESSÃO 3D</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span>SEU VOO, EM OUTRA PERSPECTIVA</span></div>
+        <h1>Uma lembrança do<br>seu voo em <em>3D.</em></h1>
+        <p>Envie seu arquivo IGC. A gente transforma a rota em um relevo 3D pronto para baixar e imprimir.</p>
+      </section>
+
+      <section class="workspace" aria-label="Criar modelo 3D do voo">
+        <div class="upload-panel">
+          <div class="panel-heading">
+            <div class="step-number">01</div>
+            <div>
+              <h2>Escolha seu voo</h2>
+              <p>Envie o arquivo de voo exportado em formato IGC.</p>
+            </div>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="igc-file">
+            <input id="igc-file" type="file" accept=".igc,application/octet-stream">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 21V5m0 0-6 6m6-6 6 6M6 20v6h20v-6"/></svg>
+            </span>
+            <span class="drop-title">Arraste seu arquivo aqui</span>
+            <span class="drop-subtitle">ou <span class="browse-link">escolha no computador</span></span>
+            <span class="file-type">ARQUIVO .IGC · ATÉ 15 MB</span>
+          </label>
+
+          <section class="plaque-settings" aria-label="Opções da plaquinha">
+            <p class="plaque-question" id="plaque-question">Quer incluir uma plaquinha no seu modelo?</p>
+            <div class="plaque-choices" role="radiogroup" aria-labelledby="plaque-question" aria-required="true">
+              <label class="plaque-choice">
+                <input type="radio" name="plaque-choice" value="yes">
+                <span class="radio-look" aria-hidden="true"></span>
+                <span>Sim, incluir</span>
+              </label>
+              <label class="plaque-choice">
+                <input type="radio" name="plaque-choice" value="no">
+                <span class="radio-look" aria-hidden="true"></span>
+                <span>Não incluir</span>
+              </label>
+            </div>
+            <div class="plaque-options" id="plaque-options" hidden>
+              <p>Edite os valores e marque o que quer gravar:</p>
+              <label class="plaque-field">
+                <input type="checkbox" data-field="pilot" checked>
+                <span class="checkbox-look" aria-hidden="true"></span>
+                <span class="field-copy">
+                  <strong>Nome do piloto</strong>
+                  <input class="plaque-value" type="text" data-value="pilot" maxlength="60" placeholder="Nome do piloto">
+                </span>
+              </label>
+              <label class="plaque-field">
+                <input type="checkbox" data-field="date" checked>
+                <span class="checkbox-look" aria-hidden="true"></span>
+                <span class="field-copy">
+                  <strong>Data do voo</strong>
+                  <input class="plaque-value" type="text" data-value="date" maxlength="20" placeholder="MM/DD/YYYY">
+                </span>
+              </label>
+              <label class="plaque-field">
+                <input type="checkbox" data-field="duration" checked>
+                <span class="checkbox-look" aria-hidden="true"></span>
+                <span class="field-copy">
+                  <strong>Tempo de voo</strong>
+                  <input class="plaque-value" type="text" data-value="duration" maxlength="20" placeholder="Tempo de voo">
+                </span>
+              </label>
+              <label class="plaque-field">
+                <input type="checkbox" data-field="distance" checked>
+                <span class="checkbox-look" aria-hidden="true"></span>
+                <span class="field-copy">
+                  <strong>Distância percorrida</strong>
+                  <input class="plaque-value" type="text" data-value="distance" maxlength="24" placeholder="Distância">
+                </span>
+              </label>
+              <div class="other-field">
+                <label class="plaque-field">
+                  <input id="include-custom" type="checkbox">
+                  <span class="checkbox-look" aria-hidden="true"></span>
+                  <span class="field-copy"><strong>Outro</strong></span>
+                </label>
+                <input id="custom-text" class="custom-text" type="text" maxlength="40" placeholder="Escreva o que quiser (até 40 caracteres)" disabled>
+              </div>
+            </div>
+          </section>
+
+          <div class="selected-file" id="selected-file" hidden>
+            <span class="file-badge">IGC</span>
+            <span class="file-name" id="file-name"></span>
+            <button type="button" class="remove-file" id="remove-file" aria-label="Remover arquivo">×</button>
+          </div>
+
+          <button class="generate-button" id="generate" type="button" disabled>
+            <span id="button-label">Gerar meu modelo</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+          <p class="privacy-note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2m-9 0h10v7H3z"/></svg> Seu arquivo é usado apenas para gerar o modelo.</p>
+          <p class="error-message" id="error-message" role="alert" hidden></p>
+          <div class="progress" id="progress" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="progress-label">Preparando seu voo...</span>
+          </div>
+        </div>
+
+        <div class="preview-panel">
+          <div class="preview-header">
+            <div class="panel-heading preview-title">
+              <div class="step-number">02</div>
+              <div>
+                <h2>Prévia do modelo</h2>
+                <p id="preview-caption">Seu relevo aparece aqui depois de gerar.</p>
+              </div>
+            </div>
+            <span class="preview-tag" id="preview-tag">PRÉVIA 3D</span>
+          </div>
+          <div class="preview-stage" id="preview-stage">
+            <div class="empty-preview" id="empty-preview">
+              <div class="preview-art" aria-hidden="true">
+                <div class="art-shadow"></div>
+                <div class="art-terrain"><span class="art-route"></span></div>
+                <div class="art-side"></div>
+                <span class="art-spark spark-one"></span>
+                <span class="art-spark spark-two"></span>
+              </div>
+              <p>Seu terreno em 3D<br><span>com a rota do voo em destaque</span></p>
+            </div>
+            <div class="canvas-wrap" id="canvas-wrap" hidden></div>
+            <div class="preview-hint" id="preview-hint" hidden>ARRASTE PARA GIRAR · ROLE PARA APROXIMAR</div>
+            <div class="model-stats" id="model-stats" hidden>
+              <span id="dimensions"></span>
+              <span class="stat-separator"></span>
+              <span id="fix-count"></span>
+            </div>
+          </div>
+          <a class="download-button" id="download" href="#" hidden download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 17v4h16v-4"/></svg>
+            Baixar arquivos
+            <span>.ZIP</span>
+          </a>
+          <p class="print-note" id="print-note" hidden>O ZIP inclui o terreno e a rota em STLs separados, para imprimir em cores diferentes.</p>
+        </div>
+      </section>
+
+      <section class="how-it-works" aria-label="Como funciona">
+        <div><span class="mini-icon">↗</span><p><strong>Envie o IGC</strong><br>O registro do seu voo.</p></div>
+        <span class="flow-line"></span>
+        <div><span class="mini-icon">⌁</span><p><strong>Veja em 3D</strong><br>Relevo com sua rota.</p></div>
+        <span class="flow-line"></span>
+        <div><span class="mini-icon">↓</span><p><strong>Baixe os STLs</strong><br>Peças separadas para imprimir.</p></div>
+      </section>
+    </main>
+
+    <footer><span>IGC2STL</span><span>FEITO PARA QUEM GOSTA DE VOAR.</span></footer>
+  </body>
+</html>
