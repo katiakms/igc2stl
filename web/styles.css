@@ -44,8 +44,6 @@ button, a { font: inherit; }
 .brand-light { color: #76917f; }
 .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--green); }
 .brand-mark svg { width: 22px; fill: none; stroke: #f6f7f2; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
-.top-note { display: flex; align-items: center; gap: 9px; color: #7d8580; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
-.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #76a783; box-shadow: 0 0 0 3px rgba(118, 167, 131, .13); }
 
 main { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
 .intro { padding: 69px 0 42px; max-width: 570px; }
@@ -175,7 +173,6 @@ footer span:first-child { color: #6f8274; font-family: "Space Grotesk", sans-ser
 
 @media (max-width: 480px) {
   .topbar { height: 64px; padding: 0 20px; }
-  .top-note { font-size: 7px; letter-spacing: .8px; }
   main { width: calc(100% - 32px); }
   .intro { padding: 42px 0 29px; }
   h1 { font-size: 42px; }
