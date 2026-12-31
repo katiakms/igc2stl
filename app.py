@@ -3,6 +3,7 @@
 
 import gzip
 import json
+import os
 import re
 import shutil
 import urllib.error
@@ -251,10 +252,13 @@ class AppHandler(BaseHTTPRequestHandler):
 
 def main():
     OUTPUT_ROOT.mkdir(exist_ok=True)
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), AppHandler)
-    url = f"http://127.0.0.1:{PORT}"
-    print(f"IGC2STL aberto em {url} (Ctrl+C para encerrar)")
-    webbrowser.open(url)
+    on_render = os.environ.get("RENDER") == "true"
+    host = "0.0.0.0" if on_render else "127.0.0.1"
+    port = int(os.environ.get("PORT", "10000")) if on_render else PORT
+    server = ThreadingHTTPServer((host, port), AppHandler)
+    print(f"IGC2STL ouvindo em {host}:{port} (Ctrl+C para encerrar)")
+    if not on_render:
+        webbrowser.open(f"http://127.0.0.1:{port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

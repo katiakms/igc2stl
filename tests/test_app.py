@@ -1,5 +1,6 @@
 import http.client
 import json
+import os
 import tempfile
 import threading
 import unittest
@@ -19,6 +20,30 @@ IGC_CONTENT = (
     "B1234564800000N01100000EA0010001000\n"
     "B1335104800100N01100100EA0011001100\n"
 )
+
+
+class ServerStartupTests(unittest.TestCase):
+    def test_local_startup_opens_browser_on_loopback(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(
+            app, "ThreadingHTTPServer"
+        ) as server, patch.object(app.webbrowser, "open") as browser:
+            app.main()
+
+        server.assert_called_once_with(("127.0.0.1", 8000), app.AppHandler)
+        browser.assert_called_once_with("http://127.0.0.1:8000")
+        server.return_value.server_close.assert_called_once()
+
+    def test_render_startup_uses_public_interface_and_assigned_port(self):
+        with patch.dict(
+            os.environ, {"RENDER": "true", "PORT": "12345"}, clear=True
+        ), patch.object(app, "ThreadingHTTPServer") as server, patch.object(
+            app.webbrowser, "open"
+        ) as browser:
+            app.main()
+
+        server.assert_called_once_with(("0.0.0.0", 12345), app.AppHandler)
+        browser.assert_not_called()
+        server.return_value.server_close.assert_called_once()
 
 
 class UploadTests(unittest.TestCase):

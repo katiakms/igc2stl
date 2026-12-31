@@ -46,6 +46,20 @@ server and are not uploaded to WeGlide. Elevation tiles are downloaded from
 AWS Terrain Tiles and cached in the `elevation` folder; generated models are
 saved in `generated`.
 
+## Deploy on Render
+
+Create a Python **Web Service** connected to this repository. Use
+`pip install -r requirements.txt` as the build command and `python app.py` as
+the start command. Select the Free instance if you want to use the free plan.
+The Render URL serves both the website and its Python API; GitHub Pages is not
+needed. See [Render's free service limits](https://render.com/docs/free).
+
+On Render, flight files are sent to the hosted server for processing, rather
+than processed locally. Generated models and cached elevation data are temporary
+and are lost when the service restarts, redeploys, or spins down. Download the
+ZIP promptly. The free instance's resources may not be sufficient for every
+flight.
+
 The bundled Mona Sans Medium font is licensed under the SIL Open Font License;
 see [fonts/OFL.txt](./fonts/OFL.txt) and [fonts/NOTICE](./fonts/NOTICE).
 
