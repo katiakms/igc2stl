@@ -58,7 +58,8 @@ On Render, flight files are sent to the hosted server for processing, rather
 than processed locally. Generated models and cached elevation data are temporary
 and are lost when the service restarts, redeploys, or spins down. Download the
 ZIP promptly. The free instance's resources may not be sufficient for every
-flight.
+flight. Terrain resolution is reduced on Render to lower memory use; local
+generation retains its original resolution.
 
 The bundled Mona Sans Medium font is licensed under the SIL Open Font License;
 see [fonts/OFL.txt](./fonts/OFL.txt) and [fonts/NOTICE](./fonts/NOTICE).

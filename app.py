@@ -93,12 +93,14 @@ def handle_upload(filename, content, raw_plaque_options=None):
     label_lines = igc2stl.plaque_lines(metadata, options)
     model_id = uuid.uuid4().hex
     job_folder = OUTPUT_ROOT / model_id
+    generation_options = {"grid": 160} if os.environ.get("RENDER") == "true" else {}
     try:
         result = igc2stl.generate_stl(
             points,
             job_folder,
             elevation_cache=ROOT / "elevation",
             plate_lines=label_lines,
+            **generation_options,
         )
         terrain_path = result.pop("terrain_path")
         track_path = result.pop("track_path")

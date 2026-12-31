@@ -47,6 +47,28 @@ class ServerStartupTests(unittest.TestCase):
 
 
 class UploadTests(unittest.TestCase):
+    def test_render_uses_reduced_grid_without_changing_local_default(self):
+        def fake_generate(points, output_directory, **kwargs):
+            output_directory.mkdir(parents=True, exist_ok=True)
+            terrain = output_directory / "terrain.stl"
+            track = output_directory / "track.stl"
+            terrain.write_bytes(b"terrain")
+            track.write_bytes(b"track")
+            return {"terrain_path": terrain, "track_path": track}
+
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            app, "OUTPUT_ROOT", Path(directory)
+        ), patch.object(
+            app.igc2stl, "generate_stl", side_effect=fake_generate
+        ) as generate:
+            with patch.dict(os.environ, {}, clear=True):
+                app.handle_upload("track.igc", IGC_CONTENT.encode("ascii"))
+                self.assertNotIn("grid", generate.call_args.kwargs)
+
+            with patch.dict(os.environ, {"RENDER": "true"}, clear=True):
+                app.handle_upload("track.igc", IGC_CONTENT.encode("ascii"))
+                self.assertEqual(generate.call_args.kwargs["grid"], 160)
+
     def test_accepts_only_igc_files(self):
         with self.assertRaisesRegex(app.RequestError, r"\.igc"):
             app.handle_upload("track.txt", IGC_CONTENT.encode("ascii"))
